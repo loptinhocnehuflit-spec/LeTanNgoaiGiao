@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lễ Tân Ngoại Giao — CEFALT</title>
+<meta name="description" content="Bài giảng Lễ Tân Ngoại Giao (Cơ bản) — CEFALT, Sở Ngoại vụ TP. Hồ Chí Minh">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-950:#081a33;
+    --navy-900:#0b2e59;
+    --navy-800:#123a6e;
+    --navy-700:#1a4b8c;
+    --blue-500:#2f6fd6;
+    --blue-100:#e7f0fd;
+    --red-600:#c8232a;
+    --red-700:#a91b21;
+    --paper:#f2f6fc;
+    --paper-2:#eaf1fb;
+    --ink:#0d1b2e;
+    --ink-soft:#3c516f;
+    --glass: rgba(255,255,255,0.62);
+    --glass-strong: rgba(255,255,255,0.82);
+    --border-glass: rgba(11,46,89,0.10);
+    --shadow-soft: 0 10px 30px rgba(9,30,66,0.08), 0 2px 8px rgba(9,30,66,0.05);
+    --shadow-lift: 0 20px 45px rgba(9,30,66,0.14), 0 6px 16px rgba(9,30,66,0.08);
+    --radius-xl: 26px;
+    --radius-lg: 20px;
+    --radius-md: 14px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Inter',system-ui,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(1200px 500px at 85% -10%, rgba(47,111,214,0.12), transparent 60%),
+      radial-gradient(900px 500px at -10% 20%, rgba(200,35,42,0.06), transparent 55%),
+      var(--paper);
+    min-height:100vh;
+  }
+  h1,h2,h3,h4{font-family:'Be Vietnam Pro',sans-serif; margin:0 0 .5em 0; color:var(--navy-900); letter-spacing:-0.01em;}
+  p{line-height:1.7; color:var(--ink-soft); margin:0 0 1em 0;}
+  a{color:var(--navy-700);}
+  ul,ol{color:var(--ink-soft); line-height:1.75; padding-left:1.3em;}
+  li{margin-bottom:.35em;}
+  .accent{color:var(--red-600);}
+  .container{max-width:1180px; margin:0 auto; padding:0 24px;}
+
+  /* ---------- Header / Banner ---------- */
+  header.site-header{
+    background:linear-gradient(135deg,var(--navy-950) 0%, var(--navy-900) 45%, var(--navy-700) 100%);
+    position:relative;
+    overflow:hidden;
+    color:#fff;
+  }
+  header.site-header::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      repeating-linear-gradient(115deg, rgba(255,255,255,0.035) 0px, rgba(255,255,255,0.035) 2px, transparent 2px, transparent 90px);
+    pointer-events:none;
+  }
+  .banner-inner{
+    position:relative;
+    display:flex; align-items:center; justify-content:space-between; gap:28px;
+    padding:26px 24px 30px;
+    flex-wrap:wrap;
+  }
+  .brand{display:flex; align-items:center; gap:18px;}
+  .brand img.logo{
+    height:58px; width:auto;
+    background:#fff;
+    border-radius:14px;
+    padding:6px 10px;
+    box-shadow:var(--shadow-soft);
+  }
+  .brand-text .kicker{
+    font-size:12.5px; letter-spacing:.14em; text-transform:uppercase;
+    color:#bcd3f5; font-weight:600; margin-bottom:2px;
+  }
+  .brand-text h1{
+    color:#fff; font-size:clamp(20px,2.6vw,28px); margin:0;
+    font-weight:800;
+  }
+  .brand-text .sub{color:#cfe0f7; font-size:14px; margin-top:2px;}
+
+  .course-tag{
+    background:var(--red-600);
+    color:#fff;
+    font-weight:700;
+    font-size:13px;
+    letter-spacing:.03em;
+    padding:9px 18px;
+    border-radius:999px;
+    box-shadow:0 8px 20px rgba(200,35,42,0.35);
+    white-space:nowrap;
+  }
+
+  .hero-strip{
+    position:relative;
+    padding:8px 24px 32px;
+  }
+  .hero-card{
+    background:var(--glass);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border:1px solid rgba(255,255,255,0.35);
+    border-radius:var(--radius-xl);
+    padding:22px 26px;
+    display:flex; gap:22px; align-items:center; flex-wrap:wrap; justify-content:space-between;
+    box-shadow:var(--shadow-soft);
+  }
+  .hero-card .lead h2{color:#fff; font-size:clamp(18px,2.2vw,24px); margin-bottom:6px;}
+  .hero-card .lead p{color:#e4edfb; margin:0; max-width:640px; font-size:14.5px;}
+  .presenter{
+    display:flex; align-items:center; gap:12px;
+    background:rgba(255,255,255,0.14);
+    border:1px solid rgba(255,255,255,0.25);
+    border-radius:var(--radius-lg);
+    padding:12px 18px;
+  }
+  .presenter .avatar{
+    width:44px; height:44px; border-radius:50%;
+    background:linear-gradient(135deg,var(--red-600),#e0555b);
+    display:flex; align-items:center; justify-content:center;
+    color:#fff; font-weight:800; font-family:'Be Vietnam Pro',sans-serif; font-size:16px;
+    flex-shrink:0;
+  }
+  .presenter .who{color:#fff; font-size:13.5px; line-height:1.5;}
+  .presenter .who b{display:block; font-size:14.5px;}
+  .presenter .who span{color:#cfe0f7;}
+
+  /* ---------- Horizontal main nav ---------- */
+  nav.main-nav{
+    position:sticky; top:0; z-index:40;
+    background:rgba(242,246,252,0.86);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border-glass);
+  }
+  .nav-scroll{
+    display:flex; gap:6px;
+    overflow-x:auto;
+    padding:10px 24px;
+    max-width:1180px; margin:0 auto;
+    scrollbar-width:thin;
+  }
+  .nav-scroll::-webkit-scrollbar{height:6px;}
+  .nav-scroll::-webkit-scrollbar-thumb{background:#c7d6ef; border-radius:10px;}
+  .tab-btn{
+    flex:0 0 auto;
+    display:flex; align-items:center; gap:8px;
+    background:transparent;
+    border:1px solid transparent;
+    color:var(--navy-800);
+    font-family:'Be Vietnam Pro',sans-serif;
+    font-weight:600;
+    font-size:14.5px;
+    padding:10px 18px;
+    border-radius:999px;
+    cursor:pointer;
+    white-space:nowrap;
+    transition:all .18s ease;
+  }
+  .tab-btn .num{
+    font-size:11px; font-weight:800;
+    background:var(--blue-100); color:var(--navy-700);
+    border-radius:999px; padding:2px 7px;
+  }
+  .tab-btn:hover{background:var(--blue-100);}
+  .tab-btn.active{
+    background:var(--navy-900);
+    color:#fff;
+    box-shadow:var(--shadow-soft);
+  }
+  .tab-btn.active .num{background:var(--red-600); color:#fff;}
+
+  /* ---------- Sub nav (chips) ---------- */
+  .subnav-wrap{padding:22px 24px 0;}
+  .subnav{
+    display:flex; flex-wrap:wrap; gap:8px;
+    background:var(--glass-strong);
+    backdrop-filter:blur(10px);
+    border:1px solid var(--border-glass);
+    border-radius:var(--radius-lg);
+    padding:12px;
+    box-shadow:var(--shadow-soft);
+  }
+  .chip{
+    border:1px solid var(--border-glass);
+    background:#fff;
+    color:var(--navy-800);
+    font-size:13.5px; font-weight:600;
+    padding:8px 15px;
+    border-radius:999px;
+    cursor:pointer;
+    transition:all .15s ease;
+  }
+  .chip:hover{border-color:var(--blue-500); color:var(--blue-500);}
+  .chip.active{
+    background:var(--red-600);
+    border-color:var(--red-600);
+    color:#fff;
+  }
+
+  /* ---------- Main content ---------- */
+  main{padding:22px 24px 80px;}
+  .panel{display:none;}
+  .panel.active{display:block;}
+  .subpanel{display:none; animation:fadeIn .25s ease;}
+  .subpanel.active{display:block;}
+  @keyframes fadeIn{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);}}
+
+  .card{
+    background:var(--glass-strong);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,0.6);
+    border-radius:var(--radius-xl);
+    padding:32px 34px;
+    box-shadow:var(--shadow-lift);
+    margin-bottom:22px;
+  }
+  .card h3.section-title{
+    font-size:clamp(20px,2.4vw,26px);
+    display:flex; align-items:center; gap:12px;
+    border-bottom:2px solid var(--paper-2);
+    padding-bottom:14px;
+    margin-bottom:20px;
+  }
+  .card h3.section-title::before{
+    content:"";
+    width:8px; height:28px;
+    background:var(--red-600);
+    border-radius:6px;
+    display:inline-block;
+  }
+  .card h4{color:var(--red-600); font-size:16.5px; margin-top:22px; margin-bottom:8px;}
+  .card h4:first-of-type{margin-top:0;}
+
+  .figure{
+    margin:18px 0; border-radius:var(--radius-lg); overflow:hidden;
+    box-shadow:var(--shadow-soft); border:1px solid var(--border-glass);
+    background:#fff;
+  }
+  .figure img{display:block; width:100%; height:auto;}
+  .figure figcaption{
+    font-size:12.5px; color:var(--ink-soft); padding:10px 16px;
+    background:#fff; border-top:1px solid var(--paper-2);
+  }
+
+  .quote-box{
+    background:linear-gradient(135deg, var(--navy-900), var(--navy-700));
+    color:#fff; border-radius:var(--radius-lg);
+    padding:26px 30px; margin:18px 0;
+    font-family:'Be Vietnam Pro',sans-serif; font-weight:600; font-size:17px; line-height:1.6;
+    box-shadow:var(--shadow-soft);
+    position:relative;
+  }
+  .quote-box::before{content:"“"; font-size:60px; opacity:.25; position:absolute; top:0; left:16px; font-family:Georgia,serif;}
+  .quote-box .cite{display:block; margin-top:10px; font-size:13px; font-weight:400; color:#cfe0f7;}
+
+  .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
+  .grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:14px;}
+  @media (max-width:760px){ .grid-2, .grid-3{grid-template-columns:1fr;} }
+
+  .compare{
+    display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:14px 0 20px;
+  }
+  .compare .col{
+    border-radius:var(--radius-md); padding:18px 20px;
+    border:1px solid var(--border-glass);
+  }
+  .compare .col.a{background:var(--blue-100);}
+  .compare .col.b{background:#fdeceb;}
+  .compare .col h5{margin:0 0 10px; font-family:'Be Vietnam Pro',sans-serif; color:var(--navy-900); font-size:15px;}
+
+  table.data-table{width:100%; border-collapse:collapse; margin:14px 0 20px; font-size:14.5px;}
+  table.data-table th, table.data-table td{
+    border:1px solid var(--border-glass); padding:10px 14px; text-align:left; color:var(--ink-soft);
+  }
+  table.data-table th{background:var(--navy-900); color:#fff; font-family:'Be Vietnam Pro',sans-serif; font-weight:600;}
+  table.data-table tr:nth-child(even) td{background:var(--paper-2);}
+
+  .pillbox{
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--blue-100); color:var(--navy-800);
+    border-radius:999px; padding:6px 14px; font-size:13px; font-weight:600;
+    margin:4px 6px 4px 0;
+  }
+  .no-pill{background:#fdeceb; color:var(--red-700);}
+
+  .checklist-box{
+    background:#fff; border:1px solid var(--border-glass); border-radius:var(--radius-lg);
+    padding:20px 22px; margin:14px 0;
+    box-shadow:var(--shadow-soft);
+  }
+  .checklist-box h5{
+    font-family:'Be Vietnam Pro',sans-serif; color:var(--navy-900); font-size:15px;
+    margin:0 0 10px; display:flex; align-items:center; gap:8px;
+  }
+  .checklist-box h5::before{content:"✔"; color:#fff; background:var(--red-600); width:22px; height:22px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-size:12px;}
+  .checklist-box ol{margin:0; padding-left:1.4em;}
+
+  .steps-flow{display:flex; flex-direction:column; gap:10px; margin:16px 0;}
+  .steps-flow .step{
+    display:flex; gap:14px; align-items:flex-start;
+    background:#fff; border:1px solid var(--border-glass); border-radius:var(--radius-md);
+    padding:14px 18px;
+  }
+  .steps-flow .step .n{
+    flex:0 0 auto; width:30px; height:30px; border-radius:50%;
+    background:var(--navy-900); color:#fff; font-weight:800; font-family:'Be Vietnam Pro',sans-serif;
+    display:flex; align-items:center; justify-content:center; font-size:13.5px;
+  }
+  .steps-flow .step p{margin:0;}
+
+  .callout{
+    border-left:4px solid var(--red-600);
+    background:#fdeceb;
+    border-radius:0 var(--radius-md) var(--radius-md) 0;
+    padding:14px 18px; margin:16px 0; font-size:14.5px; color:var(--red-700);
+  }
+  .callout.blue{border-left-color:var(--blue-500); background:var(--blue-100); color:var(--navy-800);}
+
+  .home-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:6px;}
+  @media (max-width:900px){.home-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:600px){.home-grid{grid-template-columns:1fr;}}
+  .home-card{
+    background:var(--glass-strong); border:1px solid var(--border-glass);
+    border-radius:var(--radius-lg); padding:22px; cursor:pointer;
+    box-shadow:var(--shadow-soft); transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .home-card:hover{transform:translateY(-4px); box-shadow:var(--shadow-lift);}
+  .home-card .idx{font-family:'Be Vietnam Pro',sans-serif; font-weight:800; color:var(--red-600); font-size:13px; letter-spacing:.06em;}
+  .home-card h4{color:var(--navy-900); font-size:17px; margin:6px 0 8px;}
+  .home-card p{font-size:13.5px; margin:0;}
+
+  footer{
+    text-align:center; padding:36px 24px 46px; color:var(--ink-soft); font-size:13px;
+  }
+  footer .thanks{
+    font-family:'Be Vietnam Pro',sans-serif; color:var(--navy-900); font-weight:700; font-size:16px; margin-bottom:6px;
+  }
+
+  @media (max-width:640px){
+    .card{padding:22px 18px;}
+    .banner-inner{padding:18px 16px 22px;}
+    .hero-card{padding:18px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="banner-inner">
+    <div class="brand">
+      <img class="logo" src="https://cefalt.edu.vn/upload/photo/logo-3006.png" alt="Logo CEFALT">
+      <div class="brand-text">
+        <div class="kicker">CEFALT · Sở Ngoại vụ TP. Hồ Chí Minh</div>
+        <h1>Lễ Tân Ngoại Giao</h1>
+        <div class="sub">Bài giảng nghiệp vụ đối ngoại — Chương trình Cơ bản</div>
+      </div>
+    </div>
+    <div class="course-tag">CƠ BẢN</div>
+  </div>
+  <div class="hero-strip container" style="max-width:1180px;">
+    <div class="hero-card">
+      <div class="lead">
+        <h2>Nghiệp vụ Lễ tân Ngoại giao — từ khái niệm đến thực hành</h2>
+        <p>Hệ thống hoá kiến thức về vai trò, cơ sở pháp lý, nguyên tắc ngôi thứ, nghi thức treo cờ, các hoạt động đối ngoại và checklist thực chiến dành cho cán bộ, sinh viên ngành Quan hệ Quốc tế.</p>
+      </div>
+      <div class="presenter">
+        <div class="avatar">NT</div>
+        <div class="who">
+          <b>ThS. Hồ Nguyễn Thành Nhân</b>
+          <span>Cán bộ Đối ngoại và Đào tạo (CEFALT) — Sở Ngoại vụ TP. Hồ Chí Minh</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="main-nav">
+  <div class="nav-scroll" id="mainTabs">
+    <button class="tab-btn active" data-tab="khai-niem"><span class="num">01</span> Khái niệm</button>
+    <button class="tab-btn" data-tab="co-so-phap-ly"><span class="num">02</span> Cơ sở pháp lý</button>
+    <button class="tab-btn" data-tab="nguyen-tac"><span class="num">03</span> Nguyên tắc nghiệp vụ lễ tân</button>
+    <button class="tab-btn" data-tab="hoat-dong"><span class="num">04</span> Hoạt động lễ tân đối ngoại</button>
+    <button class="tab-btn" data-tab="checklist"><span class="num">05</span> Checklist</button>
+    <button class="tab-btn" data-tab="bai-tap"><span class="num">06</span> Bài tập</button>
+  </div>
+</nav>
+
+<div class="subnav-wrap container">
+  <!-- Sub-navs per main tab -->
+  <div class="subnav" data-sub-for="khai-niem">
+    <button class="chip active" data-target="kn-vaitro">Vai trò của Lễ tân ngoại giao là gì?</button>
+    <button class="chip" data-target="kn-khainiem">Khái niệm</button>
+    <button class="chip" data-target="kn-nghiepvu">Nghiệp vụ Lễ tân ngoại giao</button>
+  </div>
+  <div class="subnav" data-sub-for="co-so-phap-ly" style="display:none;">
+    <button class="chip active" data-target="csp-phaply">Cơ sở pháp lý</button>
+    <button class="chip" data-target="csp-coquan">Cơ quan đại diện ngoại giao và cơ quan lãnh sự</button>
+  </div>
+  <div class="subnav" data-sub-for="nguyen-tac" style="display:none;">
+    <button class="chip active" data-target="nt-chung">Nguyên tắc trong nghiệp vụ lễ tân</button>
+    <button class="chip" data-target="nt-choNgoi">Bố trí chỗ ngồi</button>
+    <button class="chip" data-target="nt-ngoithu">Hệ thống ngôi thứ Việt Nam</button>
+    <button class="chip" data-target="nt-treocoquockỳ">Nguyên tắc treo Quốc kỳ</button>
+    <button class="chip" data-target="nt-trangtri">Trang trí hội trường</button>
+    <button class="chip" data-target="nt-asean">Cờ các nước ASEAN</button>
+    <button class="chip" data-target="nt-treoquockỳ2">Treo Quốc kỳ</button>
+    <button class="chip" data-target="nt-codn">Treo cùng cờ doanh nghiệp</button>
+  </div>
+  <div class="subnav" data-sub-for="hoat-dong" style="display:none;">
+    <button class="chip active" data-target="hd-dontien">Hoạt động đón/tiễn</button>
+    <button class="chip" data-target="hd-tiepxagiao">Hoạt động tiếp xã giao</button>
+    <button class="chip" data-target="hd-tangpham">Tặng phẩm</button>
+    <button class="chip" data-target="hd-tieplamviec">Tiếp làm việc</button>
+    <button class="chip" data-target="hd-toadam">Tọa đàm</button>
+    <button class="chip" data-target="hd-damphan">Đàm phán</button>
+    <button class="chip" data-target="hd-lekyket">Lễ ký kết</button>
+    <button class="chip" data-target="hd-vitrixe">Vị trí chỗ ngồi trong xe ô tô</button>
+    <button class="chip" data-target="hd-luuy">Những điều cần lưu ý</button>
+  </div>
+  <div class="subnav" data-sub-for="checklist" style="display:none;">
+    <button class="chip active" data-target="cl-tiepxagiao">Tiếp xã giao – Checklist</button>
+    <button class="chip" data-target="cl-doanvao">Đoàn vào – Checklist</button>
+    <button class="chip" data-target="cl-doanra">Đoàn ra – Checklist</button>
+  </div>
+  <div class="subnav" data-sub-for="bai-tap" style="display:none;">
+    <button class="chip active" data-target="bt-casestudy">Case study / Bài học thực tế</button>
+    <button class="chip" data-target="bt-baitap">Bài tập</button>
+  </div>
+</div>
+
+<main class="container">
+
+  <!-- ============ 1. KHÁI NIỆM ============ -->
+  <section class="panel active" id="panel-khai-niem">
+
+    <div class="subpanel active" id="kn-vaitro">
+      <div class="card">
+        <h3 class="section-title">Vai trò của Lễ tân ngoại giao là gì?</h3>
+        <p>Trước khi đi vào nội dung chính, bài giảng đặt ra bốn câu hỏi thảo luận mở đầu, giúp người học tự định vị kiến thức nền của mình về ngoại giao và lễ tân:</p>
+        <div class="steps-flow">
+          <div class="step"><div class="n">1</div><p>Ngoại giao / Đối ngoại là gì?</p></div>
+          <div class="step"><div class="n">2</div><p>Vai trò của Ngoại giao / Đối ngoại?</p></div>
+          <div class="step"><div class="n">3</div><p>Lễ tân thông thường khác gì với Lễ tân ngoại giao?</p></div>
+          <div class="step"><div class="n">4</div><p>Vai trò của Lễ tân ngoại giao là gì?</p></div>
+        </div>
+        <p>Đây là bốn câu hỏi trục xuyên suốt toàn bộ bài giảng — mọi khái niệm, nguyên tắc và tình huống thực hành phía sau đều nhằm trả lời trọn vẹn cho bốn câu hỏi này.</p>
+      </div>
+    </div>
+
+    <div class="subpanel" id="kn-khainiem">
+      <div class="card">
+        <h3 class="section-title">Khái niệm</h3>
+
+        <div class="figure">
+          <img src="assets/images/khai-niem.jpg" alt="Minh hoạ khái niệm ngoại giao và đối ngoại">
+        </div>
+
+        <h4>1. Ngoại giao là gì?</h4>
+        <p>Là hoạt động chính thức của Nhà nước trong quan hệ quốc tế (QHQT):</p>
+        <ul>
+          <li>Do các cơ quan như Bộ Ngoại giao, đại sứ quán thực hiện</li>
+          <li>Mang tính đại diện quốc gia</li>
+          <li>Có tính pháp lý, nghi thức và chiến lược cao</li>
+        </ul>
+        <p><strong>Ngoại giao = Nhà nước "giao tiếp" với Nhà nước.</strong></p>
+        <p>Ví dụ:</p>
+        <ul>
+          <li>Việt Nam ký hiệp định thương mại với Nhật Bản</li>
+          <li>Đại sứ Việt Nam tại Mỹ làm việc với chính phủ Mỹ</li>
+          <li>Đàm phán về Biển Đông giữa các quốc gia</li>
+        </ul>
+
+        <h4>2. Đối ngoại là gì?</h4>
+        <p>Là tất cả các hoạt động giao tiếp, hợp tác với nước ngoài, không chỉ của Nhà nước mà còn của: Doanh nghiệp; Tổ chức xã hội; Trường học; Cá nhân.</p>
+        <p><strong>Đối ngoại = Ai cũng có thể "giao tiếp" với chủ thể nước ngoài.</strong></p>
+        <p>Ví dụ:</p>
+        <ul>
+          <li>Một công ty Việt Nam hợp tác với đối tác Hàn Quốc</li>
+          <li>Sinh viên tham gia chương trình trao đổi quốc tế</li>
+          <li>Một tổ chức Đoàn giao lưu với thanh niên nước ngoài</li>
+        </ul>
+
+        <h4>Lễ tân là gì?</h4>
+        <p>Lễ tân (Protocole) là từ Hán – Việt, tức là những nghi lễ đối đãi khách. Lễ tân ngoại giao là tổng hợp những quy ước, tập quán được thừa nhận chung và được tôn trọng bởi các chính phủ, các bộ ngoại giao cũng như các cơ quan đại diện ngoại giao và các nhân vật chính thức trong giao tiếp quốc tế.</p>
+        <p>Phạm vi áp dụng các quy định lễ tân hầu như bao quát mọi phương diện hoạt động đối ngoại: thể thức viếng thăm ngoại giao, hình thức trao thư tín ngoại giao, nghi thức tổ chức các cuộc tiếp kiến, chiêu đãi, lễ tiết long trọng, hội nghị và đàm phán quốc tế.</p>
+
+        <h4>Lễ tân ngoại giao >< Lễ tân đối ngoại</h4>
+        <div class="compare">
+          <div class="col a">
+            <h5>LỄ TÂN NGOẠI GIAO</h5>
+            <p style="margin:0 0 8px;">Có quan hệ chủ yếu với:</p>
+            <ul style="margin:0;">
+              <li>Các vị nguyên thủ quốc gia (Head of State)</li>
+              <li>Các vị đứng đầu Chính phủ (Head of Government)</li>
+              <li>Cán bộ ngoại giao, các đại sứ quán và viên chức ngoại giao</li>
+            </ul>
+          </div>
+          <div class="col b">
+            <h5>LỄ TÂN ĐỐI NGOẠI</h5>
+            <p style="margin:0 0 8px;">Có quan hệ chủ yếu với:</p>
+            <ul style="margin:0;">
+              <li>Vô số tổ chức phi chính phủ (NGO)</li>
+              <li>Cơ quan đại diện kinh tế, thương mại, văn hóa, xã hội, từ thiện nước ngoài</li>
+              <li>Các cộng đồng dân tộc, tôn giáo, nghề nghiệp</li>
+            </ul>
+          </div>
+        </div>
+
+        <h4>Lễ tân (Protocole) >< Tiếp tân (Receptionist)</h4>
+        <div class="callout blue"><strong>Lễ tân là luật</strong> — Tiếp tân là người thực hiện một phần của luật đó.</div>
+      </div>
+    </div>
+
+    <div class="subpanel" id="kn-nghiepvu">
+      <div class="card">
+        <h3 class="section-title">Nghiệp vụ Lễ tân ngoại giao</h3>
+        <p>Tổng kết lại, nghiệp vụ Lễ tân ngoại giao được cấu trúc theo 7 điểm cốt lõi:</p>
+        <div class="steps-flow">
+          <div class="step"><div class="n">1</div><p>Quốc gia: Đối nội + Đối ngoại</p></div>
+          <div class="step"><div class="n">2</div><p>Đối ngoại: Nội dung + Hình thức</p></div>
+          <div class="step"><div class="n">3</div><p>Nội dung: Gặp ai, tại sao</p></div>
+          <div class="step"><div class="n">4</div><p>Hình thức (nghi lễ): Khi nào, ở đâu, làm gì, như thế nào</p></div>
+          <div class="step"><div class="n">5</div><p>Đúng thì bình thường, sai là nghiêm trọng</p></div>
+          <div class="step"><div class="n">6</div><p>Chú trọng từ tiểu tiết đến tổng thể</p></div>
+          <div class="step"><div class="n">7</div><p>Tỉ mỉ, cẩn trọng và thuộc bài</p></div>
+        </div>
+
+        <div class="quote-box">
+          "Trong lễ tân không có việc nhỏ và không quan trọng vì sai sót nhỏ có thể làm mất thể diện Quốc gia/doanh nghiệp, ảnh hưởng tiêu cực tới quan hệ quốc tế/quan hệ đối ngoại"
+        </div>
+
+        <p>Từ đây, bài giảng chuyển sang phần <strong>Nghiệp vụ Lễ tân ngoại giao</strong> — đi sâu vào cơ sở pháp lý, hệ thống cơ quan đại diện, các nguyên tắc và hoạt động cụ thể được trình bày ở các mục tiếp theo.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2. CƠ SỞ PHÁP LÝ ============ -->
+  <section class="panel" id="panel-co-so-phap-ly">
+
+    <div class="subpanel active" id="csp-phaply">
+      <div class="card">
+        <h3 class="section-title">Cơ sở pháp lý</h3>
+
+        <h4>Theo Công ước Vienna về Quan hệ ngoại giao năm 1961</h4>
+        <p><strong>Điều 3, Chương 14</strong> — Nghiệp vụ ngoại giao được định nghĩa là "Tập hợp các quy tắc, quy ước và truyền thống điều chỉnh cách thức tiến hành các hoạt động ngoại giao, đảm bảo sự tôn trọng lẫn nhau và thể hiện chủ quyền bình đẳng giữa các quốc gia" <em>(United Nations, 1961, tr.112)</em>.</p>
+        <p><strong>Điều 20, Chương 3</strong> — về quyền treo cờ và sử dụng biểu tượng quốc gia của các cơ quan đại diện ngoại giao: "Cơ quan đại diện và người đứng đầu cơ quan đại diện có quyền treo cờ và biểu tượng Quốc gia của Quốc gia cử tại cơ sở của cơ quan đại diện, bao gồm cả tư dinh của người đứng đầu cơ quan đại diện và trên các phương tiện vận chuyển của người này" <em>(United Nations, 1961, tr. 106)</em>.</p>
+
+        <h4>Nghị định số 145/2013/NĐ-CP (ngày 29/10/2013), Điều 24</h4>
+        <p>Việc bố trí cờ và chỗ ngồi tại các buổi lễ, cuộc họp song phương, đa phương phải tuân thủ nguyên tắc bình đẳng, tôn trọng lẫn nhau và phù hợp với thông lệ quốc tế <em>(Chính phủ Việt Nam, 2013, tr. 8)</em>.</p>
+
+        <h4>Quyết định số 526/QĐ-TTg (ngày 21/4/2021) của Thủ tướng Chính phủ</h4>
+        <p>Bổ sung và cập nhật các quy định về nghi thức ngoại giao, bao gồm việc sắp xếp chỗ ngồi và sử dụng cờ hiệu trong các hoạt động đối ngoại <em>(Thủ tướng Chính phủ Việt Nam, 2021)</em>.</p>
+      </div>
+    </div>
+
+    <div class="subpanel" id="csp-coquan">
+      <div class="card">
+        <h3 class="section-title">Cơ quan đại diện ngoại giao và Cơ quan lãnh sự</h3>
+
+        <div class="figure">
+          <img src="assets/images/co-quan-dai-dien.jpg" alt="Trụ sở Cơ quan đại diện ngoại giao Việt Nam">
+        </div>
+
+        <h4>Cơ quan đại diện ngoại giao</h4>
+        <ol>
+          <li>Công nhận một nhà nước (lãnh thổ xác định, dân số thay đổi, có chính phủ, và có quan hệ ngoại giao)</li>
+          <li>Thiết lập quan hệ ngoại giao</li>
+          <li>Đặt cơ quan đại diện ngoại giao:
+            <ul>
+              <li>Đại sứ quán ⇒ Đại sứ</li>
+              <li>Công sứ quán ⇒ Công sứ</li>
+              <li>Đại biện quán ⇒ Đại biện</li>
+            </ul>
+          </li>
+        </ol>
+
+        <h4>Ví dụ minh hoạ: Danh sách cán bộ Đại sứ quán Việt Nam tại Singapore</h4>
+        <p><strong>Lãnh đạo Đại sứ quán:</strong> Đại sứ Trần Phước Anh; Vũ Văn Kính — Phó Đại sứ, Tham tán Công sứ.</p>
+        <p><strong>Bộ phận Văn phòng:</strong> Vũ Quang Đức (Tham tán); Đỗ Thị Thanh Bình (Bí thư thứ nhất, Chánh Văn phòng); Vũ Tuấn Anh; Nguyễn Trung Kiên; Dương Hương Ly.</p>
+
+        <h4>Hàm ngoại giao</h4>
+        <p>Chức danh nhà nước phong cho công chức ngành ngoại giao để thực hiện công tác đối ngoại trong và ngoài nước:</p>
+        <table class="data-table">
+          <tr><th>Cấp hàm</th><th>Chức danh</th></tr>
+          <tr><td rowspan="4">Hàm ngoại giao cao cấp</td><td>Đại sứ</td></tr>
+          <tr><td>Công sứ</td></tr>
+          <tr><td>Tham tán Công sứ</td></tr>
+          <tr><td>Tham tán</td></tr>
+          <tr><td rowspan="3">Hàm ngoại giao trung cấp</td><td>Bí thư thứ Nhất</td></tr>
+          <tr><td>Bí thư thứ Hai</td></tr>
+          <tr><td>Bí thư thứ Ba</td></tr>
+          <tr><td>Hàm ngoại giao sơ cấp</td><td>Tuỳ viên</td></tr>
+        </table>
+
+        <h4>Cơ quan lãnh sự</h4>
+        <table class="data-table">
+          <tr><th>Tổng Lãnh sự quán</th><th>Lãnh sự quán</th></tr>
+          <tr><td>Tổng Lãnh sự</td><td>Lãnh sự</td></tr>
+          <tr><td>Phó Tổng Lãnh sự</td><td>Phó Lãnh sự</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. NGUYÊN TẮC TRONG NGHIỆP VỤ LỄ TÂN ============ -->
+  <section class="panel" id="panel-nguyen-tac">
+
+    <div class="subpanel active" id="nt-chung">
+      <div class="card">
+        <h3 class="section-title">Nguyên tắc trong nghiệp vụ Lễ tân</h3>
+        <div class="figure">
+          <img src="assets/images/nguyen-tac-chung.jpg" alt="Minh hoạ nguyên tắc lễ tân ngoại giao">
+        </div>
+        <p>Nghiệp vụ lễ tân được tổ chức xoay quanh bốn nhóm nguyên tắc:</p>
+        <ol>
+          <li>Nguyên tắc chung</li>
+          <li>Nguyên tắc ngôi thứ lễ tân</li>
+          <li>Nguyên tắc sắp xếp chỗ ngồi</li>
+          <li>Nguyên tắc sử dụng cờ và treo cờ</li>
+        </ol>
+        <div class="callout">
+          <strong>Kịch bản lễ tân:</strong> Ai, ở đâu, khi nào, làm gì và làm như thế nào —
+          <strong>WHO – WHEN – WHERE – WHAT – HOW</strong>
+        </div>
+
+        <h4>Nguyên tắc chung</h4>
+        <p>Nguyên tắc cơ bản của luật pháp quốc tế:</p>
+        <ol>
+          <li>Tôn trọng ngôi thứ, địa vị</li>
+          <li>Bình đẳng, không phân biệt đối xử</li>
+          <li>Có đi có lại</li>
+          <li>Trước sau như một</li>
+        </ol>
+        <p><em>Xu hướng của Lễ tân ngoại giao hiện đại:</em> đơn giản hoá, thiết thực nhưng phải giữ nguyên tắc, thận trọng.</p>
+      </div>
+    </div>
+
+    <div class="subpanel" id="nt-choNgoi">
+      <div class="card">
+        <h3 class="section-title">Bố trí chỗ ngồi</h3>
+        <div class="figure">
+          <img src="assets/images/bo-tri-cho-ngoi.jpg" alt="Sơ đồ bố trí chỗ ngồi lễ tân ngoại giao">
+        </div>
+
+        <h4>Nguyên tắc xác định ngôi thứ</h4>
+        <ol>
+          <li>Thứ tự chính thức được quy định (theo danh sách chức vụ chính thức của cơ quan, doanh nghiệp)</li>
+          <li>Chức vụ, cấp bậc, thâm niên</li>
+          <li>Những người được tặng danh hiệu, huân chương…</li>
+          <li>Bộ phận xã hội được tôn kính (Phật giáo, Công giáo, Tin Lành, Hồi giáo, Cao Đài, Hoà Hảo…)</li>
+          <li>Ngôi thứ ưu tiên: khách nước ngoài, người lớn tuổi, phụ nữ được ưu tiên (phụ nữ khi cùng cấp bậc với lãnh đạo)</li>
+          <li>Ngôi thứ không uỷ quyền</li>
+        </ol>
+
+        <h4>Nguyên tắc xếp chỗ</h4>
+        <div class="grid-2">
+          <div>
+            <ol style="margin:0;">
+              <li>Ưu tiên bên phải</li>
+              <li>Gần – Xa</li>
+              <li>Trung tâm, phải trước, trái sau</li>
+            </ol>
+          </div>
+          <div>
+            <ol start="4" style="margin:0;">
+              <li>Thứ tự bảng chữ cái tên nước (bằng tiếng Anh hoặc tiếng Việt)</li>
+              <li>Phiên dịch bên tay trái chủ/khách chính</li>
+            </ol>
+          </div>
+        </div>
+
+        <h4>Ý nghĩa của việc bố trí chỗ ngồi</h4>
+        <ol>
+          <li>Trong lễ tân đối ngoại, việc sắp xếp chỗ ngồi là một vấn đề hết sức quan trọng. Thực chất, điều cốt yếu nằm trong vấn đề ngôi thứ.</li>
+          <li>Bố trí chỗ ngồi giúp đảm bảo cho một sự kiện diễn ra có tổ chức, trang trọng, thể hiện lý do, mục đích của buổi lễ và thể hiện thông điệp, ý đồ của người tổ chức.</li>
+          <li>Vị trí các ngôi thứ / chỗ ngồi càng rõ thì nhà tổ chức càng có cơ may tránh được những sai lầm trong việc bố trí chỗ ngồi.</li>
+        </ol>
+
+        <h4>Tham khảo: Nghi thức tiếp kiến của Toà Thánh Vatican</h4>
+        <p>Theo các tài liệu nghi thức của Toà Thánh, đặc biệt từ Phủ Quốc vụ khanh (Secretariat of State) và Phủ Giáo hoàng (Prefecture of the Papal Household), các cuộc gặp được phân loại theo hình thức như "udienza privata" (tiếp kiến riêng) hay "visita ufficiale" (thăm chính thức).</p>
+        <div class="compare">
+          <div class="col a">
+            <h5>Udienza privata (tiếp kiến riêng)</h5>
+            <p style="margin:0;">Cuộc gặp mang tính riêng tư cao, ít người tham dự và có nội dung trao đổi trực tiếp. Cách bố trí ngồi đối diện thường được sử dụng để tạo trục đối thoại rõ ràng.</p>
+          </div>
+          <div class="col b">
+            <h5>Visita ufficiale (thăm chính thức)</h5>
+            <p style="margin:0;">Các buổi tiếp kiến mang tính nghi thức, có sự tham dự của đoàn tháp tùng hoặc thư ký. Cách ngồi lệch giúp nhấn mạnh vai trò trung tâm của Giáo hoàng trong không gian tiếp kiến.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="subpanel" id="nt-ngoithu">
+      <div class="card">
+        <h3 class="section-title">Hệ thống ngôi thứ Việt Nam <span style="font-size:14px; color:var(--ink-soft); font-weight:400;">(sau tháng 04/2026)</span></h3>
+        <table class="data-table">
+          <tr><th>Tổ chức</th><th>Lãnh đạo chủ chốt</th></tr>
+          <tr><td>Đảng</td><td>Tổng Bí thư – Chủ tịch nước</td></tr>
+          <tr><td>Nhà nước</td><td>Thường trực Ban Bí thư</td></tr>
+          <tr><td>Quốc hội</td><td>Thủ tướng Chính phủ</td></tr>
+          <tr><td>Chính phủ</td><td>Chủ tịch Quốc hội</td></tr>
+        </table>
+        <p class="callout blue">Hệ thống ngôi thứ là cơ sở then chốt để xác định thứ tự phát biểu, xếp chỗ ngồi và các nghi thức đón tiếp trong mọi hoạt động đối ngoại cấp Nhà nước.</p>
+      </div>
+    </div>
+
+    <div class="subpanel" id="nt-treocoquockỳ">
+      <div class="card">
+        <h3 class="section-title">Nguyên tắc treo Quốc kỳ</h3>
+        <div class="figure">
+          <img src="assets/images/treo-quoc-ky.jpg" alt="Sơ đồ nguyên tắc treo Quốc kỳ">
+        </div>
+
+        <h4>Những điều KHÔNG được làm</h4>
+        <p>
+          <span class="pillbox no-pill">1 — Treo Quốc kỳ nhăn, phai màu</span>
+          <span class="pillbox no-pill">2 — Treo Quốc kỳ chạm đất</span>
+          <span class="pillbox no-pill">3 — Treo nhầm Quốc kỳ</span>
+          <span class="pillbox no-pill">4 — Treo ngược Quốc kỳ</span>
+        </p>
+
+        <h4>Bài học thực tế về lỗi treo cờ</h4>
+        <p>Cờ Việt Nam và cờ Indonesia đã bị treo ngược và xuất hiện công khai tại lễ khai mạc SEA Games 32, diễn ra tối ngày 5/5/2023 <em>(Nguồn: Chụp màn hình từ truyền hình trực tiếp lễ khai mạc SEA Games 32 – Đài Truyền hình Việt Nam, 2023)</em>.</p>
+        <p>Trong chuyến thăm của Phó Tổng thống Mỹ Mike Pence tới Brussels năm 2017, một lá cờ Mỹ với 51 ngôi sao đã được trưng bày, thay vì 50 ngôi sao như đúng quy định <em>(Nguồn: Walker, P. (2017, February 21). EU mistakenly gives US flag 51 stars during Mike Pence visit due to 'human error'. The Independent)</em>.</p>
+
+        <h4>Nguyên tắc treo theo chiều dọc</h4>
+        <p>Theo chiều dọc, Quốc kỳ được treo ở phía trên, sang trái.</p>
+        <p>Nên sử dụng cột cờ riêng; hạn chế sử dụng cột cờ dọc, cột cờ chữ V hai cờ hoặc ba cờ. Lưu ý tỷ lệ cờ và cột cờ.</p>
+      </div>
+    </div>
+
+    <div class="subpanel" id="nt-trangtri">
+      <div class="card">
+        <h3 class="section-title">Trang trí hội trường</h3>
+        <div class="figure">
+          <img src="assets/images/trang-tri-hoi-truong.jpg" alt="Trang trí hội trường và bố trí cờ trên sân khấu">
+        </div>
+        <p>Quốc kỳ hoặc Quốc kỳ và cờ Đảng được treo trên phông hậu hoặc trên cột cờ, về phía bên trái của sân khấu.</p>
+        <p><strong>Quy tắc vị trí (nhìn từ phía hội trường lên):</strong> Quốc kỳ bên phải, cờ Đảng bên trái.</p>
+      </div>
+    </div>
+
+    <div class="subpanel" id="nt-asean">
+      <div class="card">
+        <h3 class="section-title">Cờ các nước ASEAN</h3>
+        <div class="figure">
+          <img src="assets/images/co-asean.jpg" alt="Cờ các nước ASEAN">
+          <figcaption>Hình 1. Hội nghị trực tuyến chính sách An ninh Diễn đàn Khu vực ASEAN năm 2022, do Việt Nam chủ trì (Nguồn: Baoquocte.vn)</figcaption>
+        </div>
+        <p>Hình 2. Lễ Thượng cờ ASEAN tại TP.HCM năm 2017 <em>(Nguồn: Phạm Nguyễn. (2017, 08/8). Hình ảnh lễ Thượng cờ ASEAN tại TPHCM. Dantri.com)</em>.</p>
+      </div>
+    </div>
+
+    <div class="subpanel" id="nt-treoquockỳ2">
+      <div class="card">
+        <h3 class="section-title">Treo Quốc kỳ theo tính chất cuộc gặp</h3>
+        <div class="figure">
+          <img src="assets/images/treo-quoc-ky-cap-khac.jpg" alt="Treo Quốc kỳ theo cấp bậc và tính chất cuộc gặp">
+        </div>
+        <p>Cách bố trí cờ được điều chỉnh tuỳ theo bối cảnh của cuộc gặp:</p>
+        <p>
+          <span class="pillbox">Cấp thấp hơn</span>
+          <span class="pillbox">Đồng cấp</span>
+          <span class="pillbox">Trực tuyến</span>
+          <span class="pillbox">Phỏng vấn</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="subpanel" id="nt-codn">
+      <div class="card">
+        <h3 class="section-title">Treo cùng cờ doanh nghiệp</h3>
+        <div class="figure">
+          <img src="assets/images/treo-cung-co-dn.jpg" alt="Treo Quốc kỳ cùng cờ doanh nghiệp">
+        </div>
+        <div class="callout">
+          <strong>Tuyệt đối không treo cờ Đài Loan</strong> tại các cơ quan, doanh nghiệp.
+        </div>
+        <div class="compare">
+          <div class="col a">
+            <h5>Tên đúng</h5>
+            <p style="margin:0;">Đài Bắc Trung Hoa / Đài Loan Trung Quốc</p>
+          </div>
+          <div class="col b">
+            <h5>Tên chưa đúng</h5>
+            <p style="margin:0;">Cộng hoà Trung Hoa hoặc Trung Hoa Dân Quốc (Republic of China/ROC)</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ============ 4. CÁC HOẠT ĐỘNG LỄ TÂN ĐỐI NGOẠI ============ -->
+  <section class="panel" id="panel-hoat-dong">
+
+    <div class="subpanel active" id="hd-dontien">
+      <div class="card">
+        <h3 class="section-title">Các hoạt động Lễ tân đối ngoại — Tổng quan</h3>
+        <p>Bảy nhóm hoạt động lễ tân đối ngoại chính:</p>
+        <div class="grid-3">
+          <div class="pillbox" style="display:block;">1. Đón/Tiễn</div>
+          <div class="pillbox" style="display:block;">2. Tiếp xã giao</div>
+          <div class="pillbox" style="display:block;">3. Tiếp làm việc / Hội đàm</div>
+          <div class="pillbox" style="display:block;">4. Dự sự kiện: Hội nghị/Hội thảo/Tọa đàm/Thể thao…</div>
+          <div class="pillbox" style="display:block;">5. Thăm cơ sở văn hoá – kinh tế – xã hội</div>
+          <div class="pillbox" style="display:block;">6. Lễ ký kết</div>
+          <div class="pillbox" style="display:block;">7. Chiêu đãi</div>
+        </div>
+
+        <h4>Hoạt động đón/tiễn</h4>
+        <div class="figure">
+          <img src="assets/images/don-tien.jpg" alt="Hoạt động đón tiễn đoàn khách ngoại giao">
+        </div>
+        <ol>
+          <li>Tiêu binh</li>
+          <li>Tặng hoa</li>
+          <li>Thành phần đón tiễn</li>
+          <li>Đội hình xe</li>
+          <li>Vị trí phóng viên</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="subpanel" id="hd-tiepxagiao">
+      <div class="card">
+        <h3 class="section-title">Hoạt động tiếp xã giao</h3>
+        <div class="figure">
+          <img src="assets/images/tiep-xa-giao.jpg" alt="Hoạt động tiếp xã giao">
+        </div>
+        <h4>Chuẩn bị</h4>
+        <p>Xác nhận thời gian, địa điểm, trang phục, phòng khách, phiên dịch, phóng viên, tặng phẩm.</p>
+        <h4>Đón khách</h4>
+        <p>Tại xe ô tô, tại cổng, hoặc tại phòng khách.</p>
+        <h4>Phòng tiếp</h4>
+        <p>Bố trí ghế, trang trí, âm thanh, ánh sáng, nhiệt độ, phục vụ nước.</p>
+        <h4>Tặng phẩm</h4>
+        <p>Chuẩn bị quà tặng phù hợp với thành phần và tính chất buổi tiếp.</p>
+      </div>
+    </div>
+
+    <div class="subpanel" id="hd-tangpham">
+      <div class="card">
+        <h3 class="section-title">Tặng phẩm</h3>
+        <div class="figure">
+          <img src="assets/images/tang-pham.jpg" alt="Tặng phẩm ngoại giao">
+        </div>
+        <p>Tặng phẩm có thể là <strong>đại trà</strong> hoặc <strong>cá biệt</strong> (có thể chọn vật phẩm mang tính biểu trưng hoặc sản vật địa phương). Cần lưu ý:</p>
+        <ul>
+          <li>Thông điệp rõ ràng</li>
+          <li>Phù hợp với tính chất và mức độ của buổi tiếp</li>
+          <li>Có danh tính người tặng</li>
+        </ul>
+        <p><strong>Hình thức trao tặng:</strong> trực tiếp hoặc qua lễ tân.</p>
+      </div>
+    </div>
+
+    <div class="subpanel" id="hd-tieplamviec">
+      <div class="card">
+        <h3 class="section-title">Tiếp làm việc</h3>
+        <div class="figure">
+          <img src="assets/images/tiep-lam-viec.jpg" alt="Tiếp làm việc ngoại giao">
+        </div>
+        <ol>
+          <li><strong>Phòng tiếp:</strong> Backdrop (chức danh, ngôn ngữ, vị trí); sơ đồ chỗ ngồi, bảng tên, cờ bàn, trang trí, âm thanh, ánh sáng, tài liệu – giấy – bút, nước uống, bánh trái.</li>
+          <li><strong>Nguyên tắc bố trí chỗ ngồi:</strong> Ngồi hai bên, đối diện.</li>
+          <li><strong>Danh sách lễ tân:</strong> thứ tự phải trước – trái sau.</li>
+          <li><strong>Chủ nhà</strong> thường nhìn ra cửa (để bao quát).</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="subpanel" id="hd-toadam">
+      <div class="card">
+        <h3 class="section-title">Toạ đàm</h3>
+        <div class="figure">
+          <img src="assets/images/toa-dam.jpg" alt="Tọa đàm ngoại giao">
+        </div>
+        <ol>
+          <li>Backdrop (chức danh, ngôn ngữ, vị trí); sơ đồ chỗ ngồi, bảng tên, cờ bàn, trang trí, âm thanh, ánh sáng, tài liệu – giấy – bút, nước uống, bánh trái</li>
+          <li>Lớp học</li>
+          <li>Bàn diễn giả</li>
+          <li>Hybrid: online + offline</li>
+          <li>Phiên dịch</li>
+          <li>Phóng viên</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="subpanel" id="hd-damphan">
+      <div class="card">
+        <h3 class="section-title">Đàm phán</h3>
+        <div class="figure">
+          <img src="assets/images/dam-phan.jpg" alt="Đàm phán ngoại giao">
+        </div>
+        <ol>
+          <li>Backdrop (chức danh, ngôn ngữ, vị trí); sơ đồ chỗ ngồi, bảng tên, cờ bàn, trang trí, âm thanh, ánh sáng, tài liệu – giấy – bút, nước uống, bánh trái</li>
+          <li>Bàn dài (song phương)</li>
+          <li>Bàn tròn (đa phương)</li>
+          <li>Phiên dịch</li>
+          <li>Phóng viên</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="subpanel" id="hd-lekyket">
+      <div class="card">
+        <h3 class="section-title">Lễ ký kết</h3>
+        <div class="figure">
+          <img src="assets/images/le-ky-ket.jpg" alt="Lễ ký kết ngoại giao">
+        </div>
+        <ol>
+          <li><strong>Hình thức văn bản ký kết:</strong> Người ký – Người chứng kiến – Người tiếp ký – Người dẫn chương trình</li>
+          <li><strong>Phòng ký:</strong> Quốc kỳ, bố trí bàn, trang trí (phông màn – hoa – cây cảnh), âm thanh, ánh sáng, bìa ký, bút ký</li>
+          <li>Vị trí người ký, người chứng kiến</li>
+          <li>Rượu mừng, tặng quà lưu niệm, chụp ảnh</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="subpanel" id="hd-vitrixe">
+      <div class="card">
+        <h3 class="section-title">Vị trí chỗ ngồi trong xe ô tô</h3>
+        <div class="figure">
+          <img src="assets/images/vi-tri-xe.jpg" alt="Vị trí chỗ ngồi trong xe ô tô ngoại giao">
+        </div>
+        <ol>
+          <li>Khách chính hoặc người có chức vụ cao nhất ngồi vào chỗ danh dự bên phải ghế sau xe (chếch với lái xe). Nếu treo cờ thì cờ của nước khách treo bên phải, cờ nước chủ nhà treo bên trái.</li>
+          <li>Ghế sau bên trái là vị trí của chủ nhà. Nếu có 3 người cùng ngồi chung ghế sau lái xe thì chỗ giữa được coi là chỗ thứ 3 về tầm quan trọng.</li>
+          <li>Bảo vệ, phiên dịch hay cán bộ tháp tùng ngồi đằng trước, cạnh lái xe. Nếu cần phiên dịch thì bảo vệ nhường, đi xe trước.</li>
+        </ol>
+
+        <h4>Quy tắc treo cờ khi đón đoàn</h4>
+        <p><strong>Đón đoàn lãnh đạo:</strong> theo quy tắc lễ tân, treo cờ 2 nước — cờ chủ nhà cắm bên trái, cờ khách cắm bên phải (theo góc nhìn từ trong ra). <em>Đặc biệt: riêng Trung Quốc chỉ treo cờ Trung Quốc.</em></p>
+        <p><strong>Xe của đoàn Lãnh sự, đại diện ngoại giao:</strong> cờ cắm bên phải (theo góc nhìn từ trong ra).</p>
+      </div>
+    </div>
+
+    <div class="subpanel" id="hd-luuy">
+      <div class="card">
+        <h3 class="section-title">Những điều cần lưu ý</h3>
+        <ol>
+          <li>Người lái xe bao giờ cũng phải đậu xe phía người khách chính ngồi, trước cửa nhà khách, cửa ga… để khách xuống xe là trực diện với chủ nhà đón khách và là người bắt tay chủ nhà trước tiên.</li>
+          <li>Người tháp tùng không bao giờ xuống xe trước khách, trừ người phiên dịch hoặc lái xe, bảo vệ phải nhanh chóng xuống xe để mở cửa cho khách.</li>
+          <li>Đối với khách quý, thường bố trí người đứng tại chỗ để mở cửa xe và đóng cửa xe cho khách.</li>
+          <li>Khách chính có phu nhân đi cùng, có thể xếp phu nhân ngồi bên phải; khi xe đỗ, phu nhân xuống trước chồng và bắt tay chủ nhà trước tiên.</li>
+        </ol>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ============ 5. CHECKLIST ============ -->
+  <section class="panel" id="panel-checklist">
+
+    <div class="subpanel active" id="cl-tiepxagiao">
+      <div class="card">
+        <h3 class="section-title">Tiếp xã giao – Checklist</h3>
+        <div class="checklist-box">
+          <h5>Trước buổi tiếp</h5>
+          <ol>
+            <li>Xác nhận thời gian</li>
+            <li>Địa điểm</li>
+            <li>Trang phục</li>
+            <li>Kịch bản buổi tiếp</li>
+            <li>Phiên dịch</li>
+            <li>Phóng viên</li>
+            <li>Trà nước + bánh trái + hoa + cờ</li>
+            <li>Tặng phẩm</li>
+          </ol>
+        </div>
+        <div class="figure">
+          <img src="assets/images/checklist-txg.jpg" alt="Checklist tiếp xã giao">
+        </div>
+        <div class="checklist-box">
+          <h5>Trong buổi tiếp</h5>
+          <ol>
+            <li>Trước 60 phút: máy lạnh, âm thanh, ánh sáng</li>
+            <li>Trước 15 phút: thành phần dự tiếp có mặt tại phòng</li>
+            <li>Trước 5 phút: vào vị trí đón khách (ô tô hoặc phòng tiếp)</li>
+            <li>Ghi hình 5 phút đầu: bắt tay, chụp ảnh</li>
+            <li>Cuối buổi: chụp ảnh trao tặng phẩm</li>
+            <li>Tiễn khách ra ô tô</li>
+          </ol>
+        </div>
+        <div class="checklist-box">
+          <h5>Sau buổi tiếp</h5>
+          <ol start="7">
+            <li>Báo cáo</li>
+            <li>Thanh quyết toán</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <div class="subpanel" id="cl-doanvao">
+      <div class="card">
+        <h3 class="section-title">Đoàn vào – Checklist</h3>
+        <div class="checklist-box">
+          <h5>Trước khi đoàn vào</h5>
+          <ol>
+            <li>Thủ tục đón/tiễn</li>
+            <li>Đặt phòng khách sạn</li>
+            <li>Thuê phương tiện đi lại</li>
+            <li>Đặt chiêu đãi</li>
+            <li>Mua tặng phẩm</li>
+            <li>Tạm ứng</li>
+            <li>Sắp chỗ: làm việc, bàn tiệc, ký kết</li>
+            <li>Sổ tay chương trình (các hoạt động)</li>
+            <li>Sổ tay nội dung</li>
+          </ol>
+        </div>
+        <div class="figure">
+          <img src="assets/images/checklist-doanvao.jpg" alt="Checklist đoàn vào">
+        </div>
+        <div class="checklist-box">
+          <h5>Trong khi đón đoàn</h5>
+          <ol>
+            <li>Ăn uống hàng ngày</li>
+            <li>Di chuyển hàng ngày</li>
+            <li>Sắp phòng khách sạn</li>
+            <li>Thanh toán + chứng từ</li>
+          </ol>
+        </div>
+        <div class="checklist-box">
+          <h5>Sau khi đón đoàn</h5>
+          <ol start="5">
+            <li>Báo cáo đoàn</li>
+            <li>Thanh quyết toán</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <div class="subpanel" id="cl-doanra">
+      <div class="card">
+        <h3 class="section-title">Đoàn ra – Checklist</h3>
+        <div class="checklist-box">
+          <h5>Trước khi đi đoàn</h5>
+          <ol>
+            <li>Danh sách đoàn và hộ chiếu</li>
+            <li>Vé máy bay</li>
+            <li>Visa</li>
+            <li>Khách sạn</li>
+            <li>Phương tiện đi lại</li>
+            <li>Tặng phẩm</li>
+            <li>Tạm ứng</li>
+            <li>Sổ tay chương trình</li>
+            <li>Sổ tay nội dung</li>
+          </ol>
+        </div>
+        <div class="figure">
+          <img src="assets/images/checklist-doanra.jpg" alt="Checklist đoàn ra">
+        </div>
+        <div class="checklist-box">
+          <h5>Trong khi đi đoàn</h5>
+          <ol>
+            <li>Ăn uống hàng ngày</li>
+            <li>Di chuyển hàng ngày</li>
+            <li>Sắp phòng khách sạn</li>
+            <li>Thanh toán + chứng từ</li>
+          </ol>
+        </div>
+        <div class="checklist-box">
+          <h5>Sau khi đi đoàn</h5>
+          <ol start="5">
+            <li>Báo cáo đoàn</li>
+            <li>Thanh quyết toán</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ============ 6. BÀI TẬP ============ -->
+  <section class="panel" id="panel-bai-tap">
+
+    <div class="subpanel active" id="bt-casestudy">
+      <div class="card">
+        <h3 class="section-title">Case study / Bài học thực tế</h3>
+        <p>Phân tích tình huống thực tế xảy ra trong một chuyến công du cấp cao — sự cố an ninh khi nguyên thủ quốc gia bước qua khu vực kiểm soát, để rút ra các bài học nghiệp vụ cho trợ lý đối ngoại.</p>
+
+        <div class="figure">
+          <img src="assets/images/case-study-1.jpg" alt="Case study lễ tân ngoại giao - tình huống an ninh">
+        </div>
+
+        <h4>1. Nguyên lý "Vùng đệm an ninh" (Security Perimeter)</h4>
+        <p>Trong lễ tân cấp cao, mỗi nguyên thủ có một "bong bóng" an ninh và nghi lễ riêng.</p>
+        <p><strong>Lỗi của trợ lý:</strong> khoảng cách giữa nguyên thủ và trợ lý quá xa (khoảng 3–4 mét). Khi nguyên thủ bước qua cửa, nhân viên an ninh nước sở tại coi đó là điểm kết thúc của "bong bóng" nguyên thủ và đóng vùng đệm lại.</p>
+        <p><strong>Bài học:</strong> trợ lý đối ngoại phải duy trì khoảng cách "vàng" (thường 1,5m–2m). Nếu đi quá xa, bạn trở thành "người lạ" trong mắt an ninh; nếu quá gần, bạn phá vỡ khung hình của sếp.</p>
+
+        <h4>2. Tầm quan trọng của Thẻ ưu tiên (Accreditation &amp; Badges)</h4>
+        <p><strong>Vấn đề:</strong> nhân viên an ninh chặn người trợ lý vì họ thực hiện đúng quy trình: "Không có diện mạo quen thuộc + Không thấy thẻ ưu tiên rõ ràng + Hành động vội vã = Mối đe doạ".</p>
+        <p><strong>Phân tích:</strong> trong các hội nghị đa phương, thẻ đeo (lanyard) phải được hiển thị rõ ràng ở ngực.</p>
+        <p><strong>Bài học:</strong> luôn để thẻ ở vị trí dễ nhận diện nhất và không bao giờ tranh cãi bằng tay chân với an ninh nước chủ nhà.</p>
+
+        <div class="figure">
+          <img src="assets/images/case-study-2.jpg" alt="Case study lễ tân ngoại giao - tình huống 2">
+        </div>
+
+        <h4>3. Sự thiếu hụt trong phối hợp Tiền trạm (Advance Team)</h4>
+        <p><strong>Lỗi hệ thống:</strong> đội tiền trạm (Advance Team) của đoàn khách và lực lượng cận vệ (Close Protection Unit) của nước chủ nhà có thể chưa thống nhất được danh sách "nhân sự đi cùng sát" (Access List).</p>
+        <p><strong>Phân tích:</strong> thông thường, trợ lý chính (Personal Assistant) phải được đăng ký đặc biệt để đi qua mọi chốt chặn cùng nguyên thủ. Sự việc cho thấy có sự "vênh" trong nhận diện nhân sự giữa hai bên.</p>
+
+        <h4>4. Quy tắc "Không ngoái đầu" của nguyên thủ</h4>
+        <p><strong>Phong thái ngoại giao:</strong> nguyên thủ có thể dừng lại và ngoái nhìn, nhưng sau đó vẫn tiếp tục đi vào — đây là xử lý đúng về mặt nghi lễ: không dừng lại quá lâu để xử lý sự cố kỹ thuật của cấp dưới, nhằm giữ sự trang trọng cho sự kiện.</p>
+        <p><strong>Bài học cho trợ lý:</strong> trợ lý phải là người "tàng hình" khi mọi việc suôn sẻ và "tự xử lý" khi gặp sự cố — không được phép để sếp phải dừng lại đợi mình trong một tình huống nhạy cảm về an ninh.</p>
+      </div>
+    </div>
+
+    <div class="subpanel" id="bt-baitap">
+      <div class="card">
+        <h3 class="section-title">Bài tập thực hành</h3>
+        <div class="figure">
+          <img src="assets/images/bai-tap.jpg" alt="Bài tập thực hành lễ tân ngoại giao">
+        </div>
+        <p>Học viên thực hành thu xếp các tình huống lễ tân đối ngoại thường gặp:</p>
+        <div class="steps-flow">
+          <div class="step"><div class="n">1</div><p>Thu xếp tiếp làm việc</p></div>
+          <div class="step"><div class="n">2</div><p>Thu xếp tiếp xã giao</p></div>
+          <div class="step"><div class="n">3</div><p>Thu xếp đón 1 đoàn vào</p></div>
+          <div class="step"><div class="n">4</div><p>Thu xếp 1 đoàn ra</p></div>
+          <div class="step"><div class="n">5</div><p>Thu xếp 1 buổi chiêu đãi</p></div>
+          <div class="step"><div class="n">6</div><p>Ứng xử trên bàn tiệc</p></div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  <div class="thanks">Cảm ơn quý anh, chị đã chú ý lắng nghe</div>
+  <div>Bài giảng "Lễ Tân Ngoại Giao (Cơ bản)" — ThS. Hồ Nguyễn Thành Nhân · CEFALT — Sở Ngoại vụ TP. Hồ Chí Minh</div>
+</footer>
+
+<script>
+(function(){
+  const mainTabs = document.querySelectorAll('.tab-btn');
+  const panels = document.querySelectorAll('.panel');
+  const subnavs = document.querySelectorAll('.subnav');
+
+  function activateMainTab(tabId){
+    mainTabs.forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+    panels.forEach(p => p.classList.toggle('active', p.id === 'panel-' + tabId));
+    subnavs.forEach(s => s.style.display = (s.dataset.subFor === tabId) ? 'flex' : 'none');
+  }
+
+  mainTabs.forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      activateMainTab(btn.dataset.tab);
+      window.scrollTo({top: document.querySelector('nav.main-nav').offsetTop, behavior:'smooth'});
+    });
+  });
+
+  document.querySelectorAll('.subnav').forEach(subnav=>{
+    subnav.addEventListener('click', (e)=>{
+      const chip = e.target.closest('.chip');
+      if(!chip) return;
+      const targetId = chip.dataset.target;
+      const parentPanel = chip.closest('.subnav').dataset.subFor;
+
+      subnav.querySelectorAll('.chip').forEach(c=>c.classList.toggle('active', c===chip));
+
+      const panel = document.getElementById('panel-' + parentPanel);
+      panel.querySelectorAll('.subpanel').forEach(sp=>{
+        sp.classList.toggle('active', sp.id === targetId);
+      });
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
